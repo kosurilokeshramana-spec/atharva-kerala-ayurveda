@@ -165,6 +165,29 @@ h1 em, h2 em { color: #9a7d45; font-weight: 400; }
 .card-body h3 { font-family: "Marcellus", serif; font-size: 27px; font-weight: 400; margin: 0 0 24px; }
 .card-body > span { display: flex; justify-content: space-between; border-top: 1px solid #dde1dc; padding-top: 15px; color: #69766f; font-size: 12px; }
 .card-body b { color: var(--green); font-size: 16px; }
+.panchakarma {
+  max-width: 1180px; margin: 52px auto 0; padding: 38px;
+  background: #fbfaf6;
+}
+.panchakarma-heading { text-align: center; }
+.panchakarma-heading h3 {
+  margin: 0; font: 400 34px "Marcellus", serif; color: var(--ink);
+}
+.panchakarma-heading > p:last-child {
+  margin: 12px 0 0; color: #68766f; font-size: 14px;
+}
+.condition-list {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px; list-style: none; padding: 0; margin: 28px 0 0;
+}
+.condition-list li {
+  padding: 13px 15px; background: #edf0e8; color: var(--green);
+  font-size: 13px; font-weight: 500;
+}
+.care-note {
+  margin: 22px 0 0; color: #758078; font-size: 11px;
+  line-height: 1.65; text-align: center;
+}
 
 .wellness { display: grid; grid-template-columns: 52% 48%; min-height: 520px; }
 .wellness-image img { height: 100%; object-fit: cover; }
@@ -272,6 +295,10 @@ footer p { color: #859087; font-size: 11px; }
   .section-heading .text-link { display: none; }
   .treatment-grid { grid-template-columns: 1fr; gap: 16px; }
   .card-image { height: 300px; }
+  .panchakarma { margin-top: 32px; padding: 28px 18px; }
+  .panchakarma-heading h3 { font-size: 29px; }
+  .condition-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .condition-list li { padding: 12px 10px; font-size: 12px; }
   .wellness { grid-template-columns: 1fr; }
   .wellness-image { height: 330px; }
   .wellness-copy { padding: 65px 24px; }
