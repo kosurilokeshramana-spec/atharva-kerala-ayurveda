@@ -17,7 +17,7 @@
     .concern-photo img { display:block; width:100%; height:200px; object-fit:cover; border-radius:12px; }
     .concern-photo figcaption { font-size:0.72rem; line-height:1.5; margin-top:0.35rem; }
     .kerala-gallery { margin: 2.5rem 0; } .kerala-gallery .treatment-grid { margin: 1rem 0; } .kerala-gallery .card-image img { width:100%; height:100%; object-fit:cover; }
-.hero-visual,.wellness-image,.treatment-card .card-image { display:none !important; } .hero { grid-template-columns:1fr !important; } .wellness { grid-template-columns:1fr !important; }.consultation-card .consultation-detail{font-size:.9rem;line-height:1.55;margin-top:.6rem;color:inherit;opacity:.85}.browse-treatments{margin:3rem 0;scroll-margin-top:100px}.browse-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1.5rem}.browse-card{border:1px solid #d9e1d8;border-radius:16px;padding:1.25rem;background:#fff}.browse-card h3{margin:.5rem 0}.browse-card p{line-height:1.6}.browse-card small{display:block;color:#42614d;margin:.8rem 0}.browse-card a{color:#174a37;font-weight:600}.atharva-logo{display:inline-flex;width:48px;height:48px;flex-shrink:0;overflow:hidden;border-radius:50%;margin-right:10px}.atharva-logo img{width:100%;height:100%;object-fit:cover}.footer-brand .atharva-logo{width:40px;height:40px}</style>
+.hero-visual,.wellness-image,.treatment-card .card-image { display:none !important; } .hero { grid-template-columns:1fr !important; } .wellness { grid-template-columns:1fr !important; }.consultation-card .consultation-detail{font-size:.9rem;line-height:1.55;margin-top:.6rem;color:inherit;opacity:.85}.browse-treatments{margin:3rem 0;scroll-margin-top:100px}.browse-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1.5rem}.browse-card{border:1px solid #d9e1d8;border-radius:16px;padding:1.25rem;background:#fff}.browse-card h3{margin:.5rem 0}.browse-card p{line-height:1.6}.browse-card small{display:block;color:#42614d;margin:.8rem 0}.browse-card a{color:#174a37;font-weight:600}.atharva-logo{display:inline-flex;width:48px;height:48px;flex-shrink:0;overflow:hidden;border-radius:50%;margin-right:10px}.atharva-logo img{width:100%;height:100%;object-fit:cover}.footer-brand .atharva-logo{width:40px;height:40px}.booking-section{padding:3rem 6%;background:#f3f7ef;scroll-margin-top:90px}.booking-section form{max-width:620px;display:grid;gap:1rem}.booking-section label{display:grid;gap:.4rem;font-weight:600}.booking-section input,.booking-section select{width:100%;box-sizing:border-box;padding:.8rem;border:1px solid #a7b7a7;border-radius:8px;background:white;color:#183c2a;font:inherit}.booking-section button{cursor:pointer;border:0}.booking-section p{line-height:1.5}</style>
 </head>
 <body>
   <header class="header" id="header">
@@ -29,7 +29,7 @@
     <nav class="nav" id="nav" aria-label="Main navigation">
       <a class="active" href="#home">Home</a><a href="#about">About</a><a href="#treatments">Treatments</a><a href="#wellness">Wellness</a><a href="#contact">Contact</a>
     </nav>
-    <a class="header-cta" href="#contact">Book Appointment <span>↗</span></a>
+    <a class="header-cta" href="#appointment">Book Appointment <span>↗</span></a>
   </header>
   <main>
     <section class="hero" id="home">
@@ -86,6 +86,21 @@
       </section>
     </section>
     <section class="wellness" id="wellness"><div class="wellness-image"></div><div class="wellness-copy"><p class="section-kicker">A journey within</p><h2>Find stillness in<br><em>God's own country.</em></h2><p>Set beside serene backwaters and lush palms, Atharva is a sanctuary for deep rest and lasting transformation.</p><div class="features"><div><strong>Kerala</strong><span>Ayurveda</span></div><div><strong>Personal</strong><span>Consultation</span></div><div><strong>Kakinada</strong><span>Andhra Pradesh</span></div></div></div></section>
+    <section id="appointment" class="booking-section"><p class="section-kicker">Clinic appointments</p><h2>Book an appointment</h2><p>Request a preferred time through WhatsApp. The clinic must confirm availability.</p>
+<form id="booking-form">
+<label>Full name<input name="name" required maxlength="80" autocomplete="name"></label>
+<label>Phone number<input name="phone" type="tel" required pattern="[0-9+ ()-]{10,18}" autocomplete="tel"></label>
+<label>Consultation or therapy<select name="therapy" required><option value="">Select a service</option><option>General consultation</option><option>Panchakarma</option><option>Abhyangam</option><option>Shirodhara</option><option>Nasya Karma</option><option>Kati Vasti</option><option>Elakizhi</option><option>Yoga &amp; Meditation</option></select></label>
+<label>Preferred date<input name="date" type="date" required></label>
+<label>Preferred time<select name="time" required><option value="">Select time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
+<button type="submit" class="button button-primary">Request via WhatsApp →</button>
+<p id="booking-note" role="status">No medical details are required. This is a request, not a confirmed booking. You can also call <a href="tel:+919652402652">96524 02652</a>.</p>
+</form></section>
+<script>
+(function(){const f=document.getElementById('booking-form'),d=f.elements.date;const now=new Date();d.min=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+f.addEventListener('submit',function(e){e.preventDefault();if(!f.reportValidity())return;const a=new FormData(f);const msg='Hello Atharva Kerala Ayurveda, I would like to request an appointment.\nName: '+a.get('name')+'\nPhone: '+a.get('phone')+'\nService: '+a.get('therapy')+'\nPreferred date: '+a.get('date')+'\nPreferred time: '+a.get('time')+'\nPlease confirm availability.';window.open('https://wa.me/919652402652?text='+encodeURIComponent(msg),'_blank','noopener');document.getElementById('booking-note').textContent='Send the message in WhatsApp to request an appointment. The clinic will confirm availability.';});
+})();
+</script>
     <section class="contact" id="contact"><div class="contact-info"><p class="section-kicker">Visit our clinic</p><h2>Begin your <em>healing journey.</em></h2><address>Beside Sub Registrar Office,<br>RTC Colony, Ramanayyapeta,<br>Kakinada, Andhra Pradesh – 533005</address><a class="phone-link" href="tel:+919652402652">+91 96524 02652 <span>→</span></a><div class="clinic-hours"><strong>Clinic timings</strong><span>Monday: 9:00 AM – 8:00 PM</span><span>Tuesday–Sunday: 7:00 AM – 8:00 PM</span></div></div><div class="appointment-number"><p class="form-kicker">Appointments</p><a href="tel:+919652402652">+91 96524 02652</a></div></section>
   <section class="therapy-gallery" id="therapy-gallery"><p class="section-kicker">Our therapies</p><h2>Ayurveda therapy gallery</h2><div class="treatment-grid" id="therapy-photos"></div><p id="gallery-status">Loading therapy photos…</p></section>
 <script>
