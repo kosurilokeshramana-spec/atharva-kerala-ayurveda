@@ -10,191 +10,51 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .brand-mark { overflow: hidden; border: 1px solid var(--green); }
+    .brand-mark img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  </style>
 </head>
 <body>
   <header class="header" id="header">
     <a class="brand" href="#" aria-label="Atharva Kerala Ayurveda home">
-      <span class="brand-mark">
-        <svg viewBox="0 0 50 50" aria-hidden="true">
-          <path d="M25 44V22M25 22C16 21 11 16 9 9c8 0 15 4 16 13ZM25 22c9-1 14-6 16-13-8 0-15 4-16 13ZM25 31c-7-1-12-5-14-11 7 0 12 3 14 11Zm0 0c7-1 12-5 14-11-7 0-12 3-14 11Z"/>
-        </svg>
-      </span>
-      <span>
-        <strong>Atharva</strong>
-        <small>Kerala Ayurveda</small>
-      </span>
+      <span class="brand-mark"><img src="data:image/webp;base64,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" alt=""></span>
+      <span><strong>Atharva</strong><small>Kerala Ayurveda</small></span>
     </a>
-
-    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav">
-      <span></span><span></span>
-    </button>
-
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
     <nav class="nav" id="nav" aria-label="Main navigation">
-      <a class="active" href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#treatments">Treatments</a>
-      <a href="#wellness">Wellness</a>
-      <a href="#contact">Contact</a>
+      <a class="active" href="#home">Home</a><a href="#about">About</a><a href="#treatments">Treatments</a><a href="#wellness">Wellness</a><a href="#contact">Contact</a>
     </nav>
-
     <a class="header-cta" href="#contact">Book Appointment <span>↗</span></a>
   </header>
-
   <main>
     <section class="hero" id="home">
       <div class="hero-copy">
         <p class="eyebrow"><span></span> Kerala Ayurveda • Kakinada</p>
         <h1>Ancient wisdom.<br><em>Modern well-being.</em></h1>
         <p class="hero-description">Experience the time-honoured traditions of Kerala Ayurveda, thoughtfully personalised for your body, mind and life.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#treatments">Explore treatments <span>→</span></a>
-          <a class="text-link" href="#about"><span class="play">▶</span> Our story</a>
-        </div>
+        <div class="hero-actions"><a class="button button-primary" href="#treatments">Explore treatments <span>→</span></a><a class="text-link" href="#about"><span class="play">▶</span> Our story</a></div>
         <div class="trust"><p>Ayurvedic Clinic · Ramanayyapeta</p></div>
       </div>
-
       <div class="hero-visual">
-        <div class="hero-image">
-          <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=1100&q=88" alt="Woman receiving a traditional Ayurvedic wellness treatment">
-          <div class="image-caption">
-            <span>01</span>
-            <p><strong>Personal care</strong><br>Rooted in tradition</p>
-          </div>
-        </div>
-        <div class="roundel">
-          <svg viewBox="0 0 150 150" aria-hidden="true">
-            <defs>
-              <path id="circle" d="M75,75 m-54,0 a54,54 0 1,1 108,0 a54,54 0 1,1 -108,0"/>
-            </defs>
-            <text><textPath href="#circle">NATURAL • BALANCED • RESTORATIVE • </textPath></text>
-          </svg>
-          <span>ॐ</span>
-        </div>
+        <div class="hero-image"><img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=1100&q=88" alt="Woman receiving a traditional Ayurvedic wellness treatment"><div class="image-caption"><span>01</span><p><strong>Personal care</strong><br>Rooted in tradition</p></div></div>
+        <div class="roundel"><svg viewBox="0 0 150 150" aria-hidden="true"><defs><path id="circle" d="M75,75 m-54,0 a54,54 0 1,1 108,0 a54,54 0 1,1 -108,0"/></defs><text><textPath href="#circle">NATURAL • BALANCED • RESTORATIVE • </textPath></text></svg><span>ॐ</span></div>
       </div>
     </section>
-
-    <section class="intro" id="about">
-      <p class="section-kicker">The Atharva way</p>
-      <h2>A return to your natural state of <em>balance.</em></h2>
-      <p>Visit Atharva Kerala Ayurveda in Kakinada for Ayurvedic care. Our clinic team can help you learn about available consultations and treatments.</p>
-    </section>
-
+    <section class="intro" id="about"><p class="section-kicker">The Atharva way</p><h2>A return to your natural state of <em>balance.</em></h2><p>Visit Atharva Kerala Ayurveda in Kakinada for Ayurvedic care. Our clinic team can help you learn about available consultations and treatments.</p></section>
     <section class="treatments" id="treatments">
-      <div class="section-heading">
-        <div>
-          <p class="section-kicker">Our therapies</p>
-          <h2>Healing for every need</h2>
-        </div>
-        <a class="text-link dark" href="#contact">View all treatments <span>→</span></a>
-      </div>
+      <div class="section-heading"><div><p class="section-kicker">Our therapies</p><h2>Healing for every need</h2></div><a class="text-link dark" href="#contact">View all treatments <span>→</span></a></div>
       <div class="treatment-grid">
-        <article class="treatment-card">
-          <div class="card-image">
-            <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=85" alt="Relaxing Ayurvedic oil therapy">
-            <span>Signature</span>
-          </div>
-          <div class="card-body">
-            <p>01 / Rejuvenation</p>
-            <h3>Panchakarma</h3>
-            <span>Restore & cleanse <b>→</b></span>
-          </div>
-        </article>
-        <article class="treatment-card">
-          <div class="card-image">
-            <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=800&q=85" alt="Holistic massage therapy">
-            <span>Popular</span>
-          </div>
-          <div class="card-body">
-            <p>02 / Relief</p>
-            <h3>Abhyanga</h3>
-            <span>Relax & renew <b>→</b></span>
-          </div>
-        </article>
-        <article class="treatment-card">
-          <div class="card-image">
-            <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=85" alt="Peaceful meditation in nature">
-            <span>Wellness</span>
-          </div>
-          <div class="card-body">
-            <p>03 / Mindfulness</p>
-            <h3>Yoga & Meditation</h3>
-            <span>Awaken & align <b>→</b></span>
-          </div>
-        </article>
+        <article class="treatment-card"><div class="card-image"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=85" alt="Relaxing Ayurvedic oil therapy"><span>Signature</span></div><div class="card-body"><p>01 / Rejuvenation</p><h3>Panchakarma</h3><span>Restore & cleanse <b>→</b></span></div></article>
+        <article class="treatment-card"><div class="card-image"><img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=800&q=85" alt="Holistic massage therapy"><span>Popular</span></div><div class="card-body"><p>02 / Relief</p><h3>Abhyanga</h3><span>Relax & renew <b>→</b></span></div></article>
+        <article class="treatment-card"><div class="card-image"><img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=85" alt="Peaceful meditation in nature"><span>Wellness</span></div><div class="card-body"><p>03 / Mindfulness</p><h3>Yoga & Meditation</h3><span>Awaken & align <b>→</b></span></div></article>
       </div>
-      <div class="panchakarma">
-        <div class="panchakarma-heading">
-          <p class="section-kicker">Kerala Panchakarma treatments</p>
-          <h3>Conditions for consultation</h3>
-          <p>Ask our clinic about Ayurvedic care for the following concerns:</p>
-        </div>
-        <ul class="condition-list">
-          <li>Arthritis</li>
-          <li>Sciatica</li>
-          <li>Paralysis</li>
-          <li>PCOD</li>
-          <li>Skin problems</li>
-          <li>Cervical spondylosis</li>
-          <li>Diabetes</li>
-          <li>Hair fall</li>
-          <li>Psoriasis</li>
-          <li>Obesity</li>
-          <li>Piles</li>
-        </ul>
-        <p class="care-note">Treatment suitability varies by person. Consult a qualified medical professional and continue prescribed care unless your clinician advises otherwise.</p>
-      </div>
+      <div class="panchakarma"><div class="panchakarma-heading"><p class="section-kicker">Kerala Panchakarma treatments</p><h3>Conditions for consultation</h3><p>Ask our clinic about Ayurvedic care for the following concerns:</p></div><ul class="condition-list"><li>Arthritis</li><li>Sciatica</li><li>Paralysis</li><li>PCOD</li><li>Skin problems</li><li>Cervical spondylosis</li><li>Diabetes</li><li>Hair fall</li><li>Psoriasis</li><li>Obesity</li><li>Piles</li></ul><p class="care-note">Treatment suitability varies by person. Consult a qualified medical professional and continue prescribed care unless your clinician advises otherwise.</p></div>
     </section>
-
-    <section class="wellness" id="wellness">
-      <div class="wellness-image">
-        <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1200&q=85" alt="Lush Kerala landscape">
-      </div>
-      <div class="wellness-copy">
-        <p class="section-kicker">A journey within</p>
-        <h2>Find stillness in<br><em>God's own country.</em></h2>
-        <p>Set beside serene backwaters and lush palms, Atharva is a sanctuary for deep rest and lasting transformation.</p>
-        <div class="features">
-          <div><strong>Kerala</strong><span>Ayurveda</span></div>
-          <div><strong>Personal</strong><span>Consultation</span></div>
-          <div><strong>Kakinada</strong><span>Andhra Pradesh</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact" id="contact">
-      <div class="contact-info">
-        <p class="section-kicker">Visit our clinic</p>
-        <h2>Begin your <em>healing journey.</em></h2>
-        <address>
-          Beside Sub Registrar Office,<br>
-          RTC Colony, Ramanayyapeta,<br>
-          Kakinada, Andhra Pradesh – 533005
-        </address>
-        <a class="phone-link" href="tel:+919652402652">+91 96524 02652 <span>→</span></a>
-        <div class="clinic-hours">
-          <strong>Clinic timings</strong>
-          <span>Monday: 9:00 AM – 8:00 PM</span>
-          <span>Tuesday–Sunday: 7:00 AM – 8:00 PM</span>
-        </div>
-      </div>
-
-      <div class="appointment-number">
-        <p class="form-kicker">Appointments</p>
-        <a href="tel:+919652402652">+91 96524 02652</a>
-      </div>
-    </section>
+    <section class="wellness" id="wellness"><div class="wellness-image"><img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1200&q=85" alt="Lush Kerala landscape"></div><div class="wellness-copy"><p class="section-kicker">A journey within</p><h2>Find stillness in<br><em>God's own country.</em></h2><p>Set beside serene backwaters and lush palms, Atharva is a sanctuary for deep rest and lasting transformation.</p><div class="features"><div><strong>Kerala</strong><span>Ayurveda</span></div><div><strong>Personal</strong><span>Consultation</span></div><div><strong>Kakinada</strong><span>Andhra Pradesh</span></div></div></div></section>
+    <section class="contact" id="contact"><div class="contact-info"><p class="section-kicker">Visit our clinic</p><h2>Begin your <em>healing journey.</em></h2><address>Beside Sub Registrar Office,<br>RTC Colony, Ramanayyapeta,<br>Kakinada, Andhra Pradesh – 533005</address><a class="phone-link" href="tel:+919652402652">+91 96524 02652 <span>→</span></a><div class="clinic-hours"><strong>Clinic timings</strong><span>Monday: 9:00 AM – 8:00 PM</span><span>Tuesday–Sunday: 7:00 AM – 8:00 PM</span></div></div><div class="appointment-number"><p class="form-kicker">Appointments</p><a href="tel:+919652402652">+91 96524 02652</a></div></section>
   </main>
-
-  <footer>
-    <a class="brand footer-brand" href="#">
-      <span class="brand-mark">
-        <svg viewBox="0 0 50 50" aria-hidden="true"><path d="M25 44V22M25 22C16 21 11 16 9 9c8 0 15 4 16 13ZM25 22c9-1 14-6 16-13-8 0-15 4-16 13ZM25 31c-7-1-12-5-14-11 7 0 12 3 14 11Zm0 0c7-1 12-5 14-11-7 0-12 3-14 11Z"/></svg>
-      </span>
-      <span><strong>Atharva</strong><small>Kerala Ayurveda</small></span>
-    </a>
-    <p>© 2026 Atharva Kerala Ayurveda</p>
-  </footer>
-
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark"><img src="data:image/webp;base64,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" alt=""></span><span><strong>Atharva</strong><small>Kerala Ayurveda</small></span></a><p>© 2026 Atharva Kerala Ayurveda</p></footer>
   <script src="script.js"></script>
 </body>
 </html>
