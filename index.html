@@ -80,6 +80,33 @@
     </section>
     <section class="wellness" id="wellness"><div class="wellness-image"></div><div class="wellness-copy"><p class="section-kicker">A journey within</p><h2>Find stillness in<br><em>God's own country.</em></h2><p>Set beside serene backwaters and lush palms, Atharva is a sanctuary for deep rest and lasting transformation.</p><div class="features"><div><strong>Kerala</strong><span>Ayurveda</span></div><div><strong>Personal</strong><span>Consultation</span></div><div><strong>Kakinada</strong><span>Andhra Pradesh</span></div></div></div></section>
     <section class="contact" id="contact"><div class="contact-info"><p class="section-kicker">Visit our clinic</p><h2>Begin your <em>healing journey.</em></h2><address>Beside Sub Registrar Office,<br>RTC Colony, Ramanayyapeta,<br>Kakinada, Andhra Pradesh – 533005</address><a class="phone-link" href="tel:+919652402652">+91 96524 02652 <span>→</span></a><div class="clinic-hours"><strong>Clinic timings</strong><span>Monday: 9:00 AM – 8:00 PM</span><span>Tuesday–Sunday: 7:00 AM – 8:00 PM</span></div></div><div class="appointment-number"><p class="form-kicker">Appointments</p><a href="tel:+919652402652">+91 96524 02652</a></div></section>
+  <section class="therapy-gallery" id="therapy-gallery"><p class="section-kicker">Our therapies</p><h2>Ayurveda therapy gallery</h2><div class="treatment-grid" id="therapy-photos"></div><p id="gallery-status">Loading therapy photos…</p></section>
+<script>
+(async function(){
+const names={"nasya-karma-2.webp":"Nasya Karma – 2","arthritis-treatment.webp":"Arthritis Treatment","kati-vasti.webp":"Kati Vasti","shirodhara-2.webp":"Shirodhara – 2","nasya-karma.webp":"Nasya Karma","shirodhara.webp":"Shirodhara","elakizhi.webp":"Elakizhi","abhyangam.webp":"Abhyangam"};
+const status=document.getElementById('gallery-status');
+try {
+const res=await fetch('cropped-therapy-photos.zip');if(!res.ok)throw Error('Photos unavailable');
+const buf=await res.arrayBuffer(),v=new DataView(buf);let end=-1;
+for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-65557);i--){if(v.getUint32(i,true)===0x06054b50){end=i;break}}
+if(end<0)throw Error('Invalid ZIP');
+let p=v.getUint32(end+16,true),count=v.getUint16(end+10,true);
+for(let k=0;k<count;k++){
+if(v.getUint32(p,true)!==0x02014b50)throw Error('Invalid ZIP entry');
+const method=v.getUint16(p+10,true),size=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),el=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),off=v.getUint32(p+42,true);
+const name=new TextDecoder().decode(new Uint8Array(buf,p+46,nl)).split('/').pop();p+=46+nl+el+cl;
+if(!names[name])continue;
+const start=off+30+v.getUint16(off+26,true)+v.getUint16(off+28,true);
+let data=buf.slice(start,start+size);
+if(method===8){data=await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()}else if(method!==0)continue;
+const card=document.createElement('article');card.className='treatment-card';
+const img=document.createElement('img');img.src=URL.createObjectURL(new Blob([data],{type:'image/webp'}));img.alt=names[name];img.style.cssText='width:100%;height:220px;object-fit:cover;display:block';
+const body=document.createElement('div');body.className='card-body';const title=document.createElement('h3');title.textContent=names[name];body.appendChild(title);card.append(img,body);document.getElementById('therapy-photos').appendChild(card);
+}
+status.hidden=true;
+}catch(e){status.textContent='Unable to load therapy photos. Please refresh the page.'}
+})();
+</script>
   </main>
   <footer><a class="brand footer-brand" href="#"><span><strong>Atharva</strong><small>Kerala Ayurveda</small></span></a><p>© 2026 Atharva Kerala Ayurveda</p></footer>
   <script src="script.js"></script>
