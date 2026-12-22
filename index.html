@@ -89,7 +89,7 @@
     <section id="appointment" class="booking-section"><p class="section-kicker">Clinic appointments</p><h2>Book an appointment</h2><p>Request a preferred time through WhatsApp. The clinic must confirm availability.</p>
 <form id="booking-form">
 <label>Full name<input name="name" required maxlength="80" autocomplete="name"></label>
-<label>Phone number<input name="phone" type="tel" required pattern="[0-9+ ()-]{10,18}" autocomplete="tel"></label>
+<label>Phone number<input name="phone" type="tel" required minlength="10" maxlength="18" autocomplete="tel"></label>
 <label>Consultation or therapy<select name="therapy" required><option value="">Select a service</option><option>General consultation</option><option>Panchakarma</option><option>Abhyangam</option><option>Shirodhara</option><option>Nasya Karma</option><option>Kati Vasti</option><option>Elakizhi</option><option>Yoga &amp; Meditation</option></select></label>
 <label>Preferred date<input name="date" type="date" required></label>
 <label>Preferred time<select name="time" required><option value="">Select time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
